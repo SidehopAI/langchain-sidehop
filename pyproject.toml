@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-sidehop"
+version = "0.1.0"
+description = "LangChain chat models from Sidehop: 40+ open models, 17 of them uncensored, through one API."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sidehop" }]
+requires-python = ">=3.11,<4.0"
+keywords = ["langchain", "sidehop", "llm", "uncensored", "deepseek", "glm", "kimi", "qwen", "openai-compatible"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "langchain-core>=1.4.3,<2.0.0",
+    "langchain-openai>=1.3.0,<2.0.0",
+]
+
+[project.urls]
+Homepage = "https://sidehop.com/"
+Documentation = "https://sidehop.com/docs/integrations/langchain/"
+"Uncensored models" = "https://sidehop.com/uncensored-llm-api/"
+Pricing = "https://sidehop.com/pricing/"
+Repository = "https://github.com/SidehopAI/langchain-sidehop"
+Issues = "https://github.com/SidehopAI/langchain-sidehop/issues"
+
+[dependency-groups]
+test = ["langchain-tests>=1.1.0,<2.0.0", "pytest>=8", "pytest-asyncio>=1"]
+lint = ["mypy>=1.18", "ruff>=0.14"]
+dev = [{ include-group = "test" }, { include-group = "lint" }]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_sidehop"]
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_sidehop", "tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests/unit_tests"]
+filterwarnings = ["ignore::pytest.PytestUnknownMarkWarning"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "D", "ANN", "RUF"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN"]
+
+[tool.mypy]
+strict = true

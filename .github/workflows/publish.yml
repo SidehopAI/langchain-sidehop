@@ -1,0 +1,23 @@
+name: Publish
+
+# Publishes to PyPI when a GitHub release is made. PyPI trusts this workflow
+# directly, so there is no token to store.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync && uv run --no-sync pytest
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
